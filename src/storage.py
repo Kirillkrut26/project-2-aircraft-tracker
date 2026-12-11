@@ -5,8 +5,9 @@ import aeroplane
 
 
 class Json_saver(ABC):
+    """Абстрактный базовый класс-коннектор для работы с хранилищем данных о самолётах."""
     @abstractmethod
-    def add_aeroplane_to_json(self, aeroplane_calling):
+    def add_aeroplane_to_json(self, list_aeroplanes_bad, file_name='data.json'):
         pass
 
     @abstractmethod
@@ -14,16 +15,18 @@ class Json_saver(ABC):
         pass
 
     @abstractmethod
-    def show_all_json(self):
+    def show_all_json(self, file_name= 'data.json'):
         pass
 
     @abstractmethod
-    def delete_aeroplane_json(self, aeroplane_callsing):
+    def delete_aeroplane_json(self, aeroplane_callsing, file_name= 'data.json'):
         pass
 
 
 class JSON(Json_saver):
-    def add_aeroplane_to_json(self, list_aeroplanes_bad, file_name):
+    """Класс для сохранения, чтения и удаления информации о самолётах в JSON-файлах."""
+    def add_aeroplane_to_json(self, list_aeroplanes_bad, file_name= 'data.json'):
+        """Конвертирует список объектов самолётов в словари и сохраняет их в JSON-файл."""
         data = self.list_aeroplanes(list_aeroplanes_bad)
         try:
             with open(f"../data/{file_name}", "w", encoding="utf-8") as file:
@@ -40,7 +43,8 @@ class JSON(Json_saver):
 
         return result
 
-    def show_all_json(self, file_name):
+    def show_all_json(self, file_name= 'data.json'):
+        """Читает и возвращает список всех сохранённых записей о самолётах из JSON-файла."""
         try:
             with open(f"../data/{file_name}", "r", encoding="utf-8") as file:
                 data = json.load(file)
@@ -49,7 +53,8 @@ class JSON(Json_saver):
         else:
             return data
 
-    def delete_aeroplane_json(self, aeroplane_callsing, file_name):
+    def delete_aeroplane_json(self, aeroplane_callsing, file_name= 'data.json'):
+        """Удаляет запись о самолёте из JSON-файла по его названию(callsign)."""
         try:
             with open(f"../data/{file_name}", "r", encoding="utf-8") as file:
                 data = json.load(file)
