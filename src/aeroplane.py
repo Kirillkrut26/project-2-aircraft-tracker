@@ -2,6 +2,7 @@ from black.linegen import remove_with_parens
 
 
 class Aeroplane:
+    """Класс для представления самолёта с валидацией атрибутов и методами сравнения по скорости и высоте."""
     def __init__(
         self,
         callsign: str,
@@ -53,6 +54,7 @@ class Aeroplane:
 
     @classmethod
     def cast_to_object_list(cls, list_aeroplanes: list):
+        """Преобразует сырой список списков с данными от API в список экземпляров класса Aeroplane."""
         result = []
         for i in list_aeroplanes:
             callsing = i[1]
@@ -63,6 +65,7 @@ class Aeroplane:
         return result
 
     def to_dict(self):
+        """Преобразует атрибуты экземпляра самолёта в словарь для сохранения в JSON."""
         return {
             "callsign": self.callsign,
             "origin_country": self.origin_country,
@@ -72,6 +75,7 @@ class Aeroplane:
 
     @classmethod
     def sorted_to_country(cls, list_aeroplanes: list, country_regestration: str):
+        """Фильтрует список самолётов по указанной стране регистрации."""
         return [
             x for x in list_aeroplanes if x.__origin_country == country_regestration
         ]

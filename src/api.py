@@ -4,13 +4,14 @@ from requests import get
 
 
 class BaseApi(ABC):
+    """Абстрактный базовый класс для работы с внешними API."""
     @abstractmethod
     def get_aeroplanes(self, country: str):
         pass
 
 
 class AeroplanesAPI(BaseApi):
-
+    """Класс для получения географических координат страны и данных о самолётах в её воздушном пространстве."""
     def __init__(self) -> None:
         self.__openstreetmap_url = "https://nominatim.openstreetmap.org/search"
         self.__opensky_url = "https://opensky-network.org/api/states/all?"
@@ -29,6 +30,7 @@ class AeroplanesAPI(BaseApi):
         return self.__aeroplanes
 
     def get_aeroplanes(self, country: str) -> list:
+        """Получает координаты границ страны через Nominatim и возвращает список активных рейсов от OpenSky Network."""
         headers_nominatim = {
             "User-Agent": "test-app/1.0",
         }

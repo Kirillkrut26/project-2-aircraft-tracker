@@ -4,6 +4,7 @@ from src.storage import JSON
 
 
 def user_interaction():
+    """Запускает консольный интерфейс для поиска, фильтрации, сортировки и сохранения данных о самолётах."""
     api = AeroplanesAPI()
     country = input("Название странны - ")
     data_list = api.get_aeroplanes(country)
